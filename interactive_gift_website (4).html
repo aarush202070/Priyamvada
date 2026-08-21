@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full w-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Priyamvada ❤️ | Made in Japan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: #1e0117;
+            background-image: radial-gradient(circle at 50% 20%, #880e4f 0%, #4a0033 50%, #15000e 100%);
+            background-attachment: fixed;
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-cursive { font-family: 'Dancing Script', cursive; }
+        .font-handwriting { font-family: 'Caveat', cursive; }
+        .font-sacramento { font-family: 'Sacramento', cursive; }
+
+        /* Super Rich Neon Pink Glassmorphism Cards */
+        .glass-pink-card {
+            background: rgba(255, 105, 180, 0.14);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(244, 114, 182, 0.55);
+            box-shadow: 0 10px 45px 0 rgba(236, 72, 153, 0.35), inset 0 0 25px rgba(255, 182, 193, 0.2);
+        }
+
+        .glass-pink-vibrant {
+            background: linear-gradient(135deg, rgba(244, 114, 182, 0.35), rgba(219, 39, 119, 0.25));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 2px solid rgba(251, 113, 133, 0.65);
+            box-shadow: 0 10px 40px 0 rgba(236, 72, 153, 0.45);
+        }
+
+        /* Animations & Keyframes */
+        @keyframes rotateAura {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.08); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        .animate-aura { animation: rotateAura 12s linear infinite; }
+
+        @keyframes gavelTap {
+            0%, 100% { transform: rotate(0deg); }
+            30% { transform: rotate(-35deg); }
+            60% { transform: rotate(15deg); }
+            75% { transform: rotate(-10deg); }
+        }
+        .animate-gavel { animation: gavelTap 1.2s ease-in-out infinite; }
+
+        @keyframes placardFloat {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .animate-placard { animation: placardFloat 3s ease-in-out infinite; }
+
+        @keyframes pinkGlow {
+            0%, 100% { filter: drop-shadow(0 0 22px rgba(244, 114, 182, 0.95)) drop-shadow(0 0 45px rgba(236, 72, 153, 0.7)); }
+            50% { filter: drop-shadow(0 0 38px rgba(244, 114, 182, 1)) drop-shadow(0 0 65px rgba(219, 39, 119, 0.95)); }
+        }
+        .animate-pink-glow { animation: pinkGlow 2s infinite ease-in-out; }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        .animate-float { animation: floatSlow 3.5s infinite ease-in-out; }
+
+        @keyframes typewriterCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .animate-cursor { animation: typewriterCursor 0.5s infinite; }
+
+        /* Full Page Floating Particles Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 192, 203, 0.1); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(244, 114, 182, 0.8); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(236, 72, 153, 1); }
+
+        .sabrina-badge {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .sabrina-badge:active, .sabrina-badge:hover {
+            transform: scale(1.25) rotate(8deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen min-h-[100dvh] flex flex-col items-center justify-center p-3 sm:p-6 relative text-pink-50 selection:bg-pink-500 selection:text-white overflow-y-auto">
+
+    <!-- Fullscreen Floating Pink Particles Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Bottom Ambient SVG Wave Background -->
+    <div class="fixed bottom-0 left-0 w-full pointer-events-none opacity-30 z-0 leading-none">
+        <svg viewBox="0 0 1440 120" class="w-full h-24 sm:h-32 text-pink-500 fill-current preserve-3d" preserveAspectRatio="none">
+            <path d="M0,32L48,42.7C96,53,192,75,288,80C384,85,480,75,576,64C672,53,768,43,864,48C960,53,1056,75,1152,80C1248,85,1344,75,1392,70L1440,64L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
+        </svg>
+    </div>
+
+    <!-- Initial Tap Overlay to Guarantee 100% Audio Autoplay across browsers -->
+    <div id="start-overlay" class="fixed inset-0 z-[100] bg-gradient-to-br from-pink-950 via-fuchsia-950 to-slate-950 flex flex-col items-center justify-center p-6 text-center transition-all duration-700">
+        <div class="relative mb-6">
+            <div class="w-32 h-32 rounded-full bg-pink-500/30 blur-2xl animate-ping absolute inset-0"></div>
+            <div class="w-28 h-28 rounded-full bg-gradient-to-tr from-pink-500 via-rose-500 to-fuchsia-600 p-1 shadow-2xl shadow-pink-500/80 animate-bounce flex items-center justify-center relative z-10">
+                <span class="text-5xl">🎁</span>
+            </div>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-bold font-cursive text-pink-100 mb-2">A Special Gift For Priyamvada ❤️</h1>
+        <p class="text-pink-200 text-xs sm:text-base font-semibold mb-6">Tap anywhere or press start for romantic piano music 🎹🎵</p>
+        
+        <button id="start-btn-continue" onclick="startEntireExperience()" class="px-8 py-4 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-600 hover:from-pink-400 hover:to-fuchsia-500 active:scale-95 text-white font-extrabold text-base sm:text-lg shadow-2xl shadow-pink-500/60 border border-pink-300/80 transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+            Start Experience ✨
+        </button>
+    </div>
+
+    <!-- Top Audio Player & Local Music Uploader Bar -->
+    <div class="fixed top-3 left-3 right-3 sm:top-4 sm:right-4 sm:left-auto z-50 flex flex-wrap items-center justify-between sm:justify-end gap-2">
+        
+        <!-- Custom Music Control Widget -->
+        <div class="glass-pink-vibrant px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl flex items-center gap-2.5 shadow-xl border border-pink-300/60 max-w-full">
+            <button id="music-toggle" onclick="toggleAudio()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-pink-500 hover:bg-pink-400 active:scale-90 flex items-center justify-center text-white transition-all duration-300 shadow-md shrink-0">
+                <i id="music-icon" class="fas fa-play text-xs"></i>
+            </button>
+            
+            <div class="text-left pr-1 min-w-[110px] max-w-[170px] sm:max-w-[200px]">
+                <div class="text-[9px] sm:text-[10px] uppercase font-bold text-pink-200 tracking-wider">Background Music</div>
+                <div id="song-title" class="text-xs font-bold text-white flex items-center gap-1.5 truncate">
+                    <span id="current-song-label" class="truncate">Romantic Piano</span>
+                    <span class="text-pink-300 animate-pulse shrink-0">🎹</span>
+                </div>
+            </div>
+
+            <!-- Custom MP3 File Loader Button -->
+            <label for="local-audio-input" title="Upload your favorite MP3 song from your device" class="cursor-pointer w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-pink-700/80 hover:bg-pink-600 flex items-center justify-center text-pink-100 hover:text-white transition-all shadow-md border border-pink-400/50 shrink-0">
+                <i class="fas fa-folder-open text-xs"></i>
+            </label>
+            <input type="file" id="local-audio-input" accept="audio/*" class="hidden" onchange="handleLocalAudioUpload(event)">
+        </div>
+
+        <!-- Mute/Unmute Sound FX Button -->
+        <button id="sfx-toggle" onclick="toggleSFX()" title="Toggle Typewriter Sound Effects" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full glass-pink-vibrant flex items-center justify-center text-pink-200 hover:text-white hover:bg-pink-500/80 active:scale-90 transition-all duration-300 shadow-lg border border-pink-300/50 shrink-0">
+            <i id="sfx-icon" class="fas fa-volume-high text-xs"></i>
+        </button>
+    </div>
+
+    <!-- Audio Element with High Quality Slow Romantic Piano Fallbacks -->
+    <audio id="bg-audio" loop preload="auto">
+        <source src="https://upload.wikimedia.org/wikipedia/commons/2/21/Chopin_-_Nocturne_in_E-flat_major%2C_Op._9%2C_No._2.ogg" type="audio/ogg">
+        <source src="https://ia801503.us.archive.org/15/items/romantic-piano-music-11038/romantic-piano-11038.mp3" type="audio/mpeg">
+        <source src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Beethoven_Moonlight_Sonata_1st_movement.ogg" type="audio/ogg">
+    </audio>
+
+    <!-- Custom Toast Modal -->
+    <div id="toast-modal" class="fixed top-16 left-1/2 -translate-x-1/2 z-[90] hidden glass-pink-vibrant px-5 py-3 rounded-2xl border-2 border-pink-400/80 shadow-2xl shadow-pink-500/50 text-white font-bold text-xs sm:text-sm transition-all duration-300 items-center gap-3 backdrop-blur-xl max-w-[90vw]">
+        <span id="toast-icon" class="text-xl shrink-0">✨</span>
+        <span id="toast-message" class="truncate">Notification</span>
+    </div>
+
+    <!-- MAIN APPLICATION CONTAINER -->
+    <div class="w-full max-w-md sm:max-w-lg mx-auto z-10 relative my-auto py-8">
+
+        <!-- Interactive Sabrina Easter Egg Badges -->
+        <div class="flex items-center justify-center gap-3 sm:gap-4 mb-4">
+            <button onclick="triggerEasterEgg('espresso')" class="sabrina-badge text-xl sm:text-2xl cursor-pointer bg-pink-900/60 p-2.5 rounded-full border-2 border-pink-400/50 shadow-pink-500/30 shadow-lg" title="That's that me Espresso ☕">☕</button>
+            <button onclick="triggerEasterEgg('lipstick')" class="sabrina-badge text-xl sm:text-2xl cursor-pointer bg-pink-900/60 p-2.5 rounded-full border-2 border-pink-400/50 shadow-pink-500/30 shadow-lg" title="Kiss mark 💄">💄</button>
+            <button onclick="triggerEasterEgg('feather')" class="sabrina-badge text-xl sm:text-2xl cursor-pointer bg-pink-900/60 p-2.5 rounded-full border-2 border-pink-400/50 shadow-pink-500/30 shadow-lg" title="Feather 🪶">🪶</button>
+            <button onclick="triggerEasterEgg('nonsense')" class="sabrina-badge text-xl sm:text-2xl cursor-pointer bg-pink-900/60 p-2.5 rounded-full border-2 border-pink-400/50 shadow-pink-500/30 shadow-lg" title="Made in Japan 💋">💋</button>
+        </div>
+
+        <!-- STAGE 1: THE GIFT BOX (Intro) -->
+        <div id="stage-1" class="flex flex-col items-center text-center transition-all duration-700 w-full">
+            <div class="mb-4 space-y-2">
+                <span class="inline-block px-3.5 py-1 bg-pink-500/40 border border-pink-300/60 rounded-full text-pink-100 text-[11px] sm:text-xs font-extrabold uppercase tracking-widest shadow-md">
+                    ✨ Made in Japan Gift for Priyamvada ✨
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-bold font-cursive text-pink-100 tracking-wide drop-shadow-lg">
+                    Hey Beautiful ✨
+                </h1>
+                <p class="text-pink-200/90 text-xs sm:text-base font-semibold">Do you even know how cute you are?</p>
+            </div>
+
+            <!-- Gift Box SVG Animated -->
+            <div onclick="openGiftBox()" class="cursor-pointer my-4 group relative flex flex-col items-center">
+                <div class="absolute -inset-6 bg-gradient-to-r from-pink-500 via-fuchsia-500 to-rose-500 rounded-full blur-2xl opacity-75 group-hover:opacity-100 transition duration-500 group-hover:scale-110"></div>
+                <div class="relative animate-pink-glow animate-float">
+                    <svg class="w-40 h-40 sm:w-52 sm:h-52 drop-shadow-2xl transition-transform duration-300 group-hover:scale-105" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Box base -->
+                        <rect x="40" y="80" width="120" height="90" rx="14" fill="url(#box-grad)" stroke="#f472b6" stroke-width="3"/>
+                        <!-- Vertical Ribbon -->
+                        <rect x="88" y="80" width="24" height="90" fill="url(#ribbon-grad)"/>
+                        <!-- Lid -->
+                        <path id="gift-lid" d="M30 60 C30 55, 35 50, 40 50 L160 50 C165 50, 170 55, 170 60 L170 80 C170 82, 168 84, 166 84 L34 84 C32 84, 30 82, 30 80 Z" fill="url(#lid-grad)" stroke="#fb7185" stroke-width="3" class="transition-transform duration-500 origin-bottom"/>
+                        <rect x="88" y="50" width="24" height="34" fill="url(#ribbon-grad)"/>
+                        <!-- Bow -->
+                        <path d="M100 50 C80 18, 35 28, 68 50 C85 50, 95 48, 100 50 Z" fill="#f472b6"/>
+                        <path d="M100 50 C120 18, 165 28, 132 50 C115 50, 105 48, 100 50 Z" fill="#f472b6"/>
+                        <circle cx="100" cy="50" r="9" fill="#fb7185" stroke="#ffffff" stroke-width="2"/>
+
+                        <defs>
+                            <linearGradient id="box-grad" x1="40" y1="80" x2="160" y2="170" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#be185d"/>
+                                <stop offset="0.5" stop-color="#9d174d"/>
+                                <stop offset="1" stop-color="#700b4d"/>
+                            </linearGradient>
+                            <linearGradient id="lid-grad" x1="30" y1="50" x2="170" y2="84" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#e11d48"/>
+                                <stop offset="1" stop-color="#be185d"/>
+                            </linearGradient>
+                            <linearGradient id="ribbon-grad" x1="88" y1="50" x2="112" y2="170" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#f472b6"/>
+                                <stop offset="0.5" stop-color="#fb7185"/>
+                                <stop offset="1" stop-color="#e11d48"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                
+                <button class="mt-5 px-7 py-3 sm:px-8 sm:py-3.5 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-600 text-white font-extrabold text-base sm:text-lg shadow-2xl shadow-pink-500/70 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2 border-2 border-pink-200/50">
+                    <i class="fas fa-heart text-pink-200"></i> Open My Heart
+                </button>
+            </div>
+            
+            <p class="text-[11px] sm:text-xs text-pink-300 font-bold italic mt-1">"Romantic piano piece plays automatically on first tap..." 🎹🎵</p>
+        </div>
+
+        <!-- STAGE 2: MODEL UNITED NATIONS (MUN) EMERGENCY SESSION -->
+        <div id="stage-2" class="hidden flex-col items-center justify-center text-center my-auto transition-all duration-700 min-h-[380px] relative w-full">
+            <div class="glass-pink-vibrant p-5 sm:p-8 rounded-3xl border-2 border-pink-300 shadow-2xl relative w-full overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-44 h-44 bg-pink-500/30 rounded-full blur-2xl animate-aura pointer-events-none"></div>
+
+                <div class="flex items-center justify-center gap-1.5 sm:gap-2 mb-2">
+                    <span class="text-2xl sm:text-3xl">🇺🇳</span>
+                    <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-pink-200 bg-pink-900/80 px-2.5 py-1 rounded-full border border-pink-400/50">
+                        United Nations General Assembly
+                    </span>
+                    <span class="text-2xl sm:text-3xl">🇺🇳</span>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-pink-100 my-3 font-cursive">
+                    Emergency Special Session Called!
+                </h2>
+
+                <div class="my-4 flex items-center justify-center gap-4 sm:gap-6 relative">
+                    <div class="flex flex-col items-center">
+                        <span class="text-4xl sm:text-5xl inline-block animate-gavel">🔨</span>
+                        <span class="text-[9px] sm:text-[10px] font-bold text-pink-300 mt-1 uppercase">Order in Assembly!</span>
+                    </div>
+
+                    <div class="animate-placard bg-gradient-to-br from-pink-100 to-pink-200 text-slate-900 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl font-extrabold shadow-2xl border-2 border-pink-400 text-xs sm:text-sm uppercase tracking-wider flex flex-col items-center">
+                        <span class="text-[8px] sm:text-[9px] text-pink-800 font-black">DELEGATE OF</span>
+                        <span class="text-pink-950 font-extrabold text-xs sm:text-base">PRIYAMVADA 👑</span>
+                    </div>
+                </div>
+
+                <div class="p-3 bg-pink-950/90 rounded-2xl border border-pink-400/60 text-xs text-pink-100 font-semibold space-y-1 shadow-inner">
+                    <p class="text-pink-300 font-bold">📜 DRAFT RESOLUTION 101:</p>
+                    <p id="mun-ticker" class="italic text-pink-100 animate-pulse">"Motion to declare Priyamvada officially 1000% irresistible..."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 3: CUTENESS METER & REVEAL CARDS -->
+        <div id="stage-3" class="hidden flex-col items-center text-center transition-all duration-700 w-full">
+            
+            <div id="meter-box" class="w-full glass-pink-card p-5 sm:p-6 rounded-3xl mb-5 shadow-2xl border-2 border-pink-400/60 relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-28 h-28 bg-pink-500/30 rounded-full blur-xl pointer-events-none"></div>
+
+                <p id="meter-status" class="text-pink-100 text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-2">Initializing Cuteness Scanner...</p>
+                <div class="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-300 to-rose-200 mb-3 font-mono drop-shadow-md" id="meter-percent">0%</div>
+                
+                <div class="w-full bg-slate-950/90 rounded-full h-4 sm:h-5 p-1 overflow-hidden border border-pink-400/60 shadow-inner">
+                    <div id="meter-bar" class="bg-gradient-to-r from-pink-500 via-rose-400 to-fuchsia-500 h-full rounded-full w-0 transition-all duration-150 ease-out shadow-lg shadow-pink-500/80"></div>
+                </div>
+
+                <div id="meter-warning" class="hidden mt-4 p-3 bg-pink-950/95 border-2 border-pink-400 rounded-xl text-pink-100 text-xs sm:text-sm font-bold animate-bounce flex items-center justify-center gap-2 shadow-xl">
+                    <i class="fas fa-triangle-exclamation text-amber-300 text-sm sm:text-base"></i>
+                    <span>MUN WARNING: UNANIMOUSLY PASSED BY SECURITY COUNCIL! 🔥</span>
+                </div>
+            </div>
+
+            <div id="compliments-section" class="hidden w-full space-y-2.5 mb-5">
+                <p class="text-[11px] sm:text-xs uppercase tracking-widest text-pink-200 font-extrabold mb-2">Tap each card to reveal sweetness 💋</p>
+                
+                <div onclick="revealCard(this)" class="compliment-card glass-pink-card p-3.5 sm:p-4 rounded-2xl text-left cursor-pointer hover:border-pink-300 active:scale-[0.98] transition-all duration-300 flex items-center justify-between group">
+                    <span class="card-text text-xs sm:text-base font-semibold text-pink-50">✨ You look absolutely adorable everywhere you go</span>
+                    <i class="fas fa-heart text-pink-400/40 group-hover:text-pink-300 transition-colors shrink-0 ml-2"></i>
+                </div>
+
+                <div onclick="revealCard(this)" class="compliment-card glass-pink-card p-3.5 sm:p-4 rounded-2xl text-left cursor-pointer hover:border-pink-300 active:scale-[0.98] transition-all duration-300 flex items-center justify-between group">
+                    <span class="card-text text-xs sm:text-base font-semibold text-pink-50">☕ That's that you Espresso — pure energy & warmth</span>
+                    <i class="fas fa-heart text-pink-400/40 group-hover:text-pink-300 transition-colors shrink-0 ml-2"></i>
+                </div>
+
+                <div onclick="revealCard(this)" class="compliment-card glass-pink-card p-3.5 sm:p-4 rounded-2xl text-left cursor-pointer hover:border-pink-300 active:scale-[0.98] transition-all duration-300 flex items-center justify-between group">
+                    <span class="card-text text-xs sm:text-base font-semibold text-pink-50">🇺🇳 Point of Personal Privilege: Best MUN Delegate ever</span>
+                    <i class="fas fa-heart text-pink-400/40 group-hover:text-pink-300 transition-colors shrink-0 ml-2"></i>
+                </div>
+
+                <div onclick="revealCard(this)" class="compliment-card glass-pink-card p-3.5 sm:p-4 rounded-2xl text-left cursor-pointer hover:border-pink-300 active:scale-[0.98] transition-all duration-300 flex items-center justify-between group">
+                    <span class="card-text text-xs sm:text-base font-semibold text-pink-50">💡 You make every mundane moment light up</span>
+                    <i class="fas fa-heart text-pink-400/40 group-hover:text-pink-300 transition-colors shrink-0 ml-2"></i>
+                </div>
+
+                <div onclick="revealCard(this)" class="compliment-card glass-pink-card p-3.5 sm:p-4 rounded-2xl text-left cursor-pointer hover:border-pink-300 active:scale-[0.98] transition-all duration-300 flex items-center justify-between group">
+                    <span class="card-text text-xs sm:text-base font-semibold text-pink-50">🥰 You're naturally charming without even trying</span>
+                    <i class="fas fa-heart text-pink-400/40 group-hover:text-pink-300 transition-colors shrink-0 ml-2"></i>
+                </div>
+            </div>
+
+            <button id="to-letter-btn" onclick="goToStage4()" class="hidden px-7 py-3 sm:px-8 sm:py-3.5 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-600 text-white font-extrabold text-sm sm:text-base shadow-2xl shadow-pink-500/70 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2 border-2 border-pink-200/50">
+                <span>Next Pink Surprise</span> <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- STAGE 4: TYPEWRITER LOVE LETTER WITH ANIMATIONS & SOUNDS -->
+        <div id="stage-4" class="hidden flex-col items-center text-center transition-all duration-700 w-full">
+            <div class="glass-pink-vibrant p-4 sm:p-7 rounded-3xl w-full border-2 border-pink-400/70 relative overflow-hidden shadow-2xl">
+                <div class="absolute -top-5 -right-5 text-5xl sm:text-6xl opacity-25 pointer-events-none">🌹</div>
+                <div class="absolute -bottom-5 -left-5 text-5xl sm:text-6xl opacity-25 pointer-events-none">🌸</div>
+
+                <div class="flex items-center justify-between mb-3.5 border-b border-pink-400/40 pb-2.5">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-feather-pointed text-xl sm:text-2xl text-pink-300 animate-bounce"></i>
+                        <h3 class="text-lg sm:text-2xl font-bold text-pink-100 font-cursive">A Letter For Priyamvada</h3>
+                    </div>
+                    <span id="typing-indicator" class="text-[10px] sm:text-[11px] font-bold bg-pink-900/80 text-pink-200 px-2.5 py-1 rounded-full border border-pink-300/50 flex items-center gap-1.5 shrink-0">
+                        <span class="w-2 h-2 rounded-full bg-pink-400 animate-ping"></span> Typing...
+                    </span>
+                </div>
+
+                <!-- Letter Scroll Container -->
+                <div id="letter-container" class="bg-gradient-to-b from-[#3a062c] to-[#1d0216] p-4 sm:p-5 rounded-2xl border-2 border-pink-400/50 text-left min-h-[220px] max-h-[300px] sm:max-h-[340px] overflow-y-auto custom-scrollbar relative shadow-inner">
+                    <p class="text-pink-100 text-xs sm:text-base leading-relaxed font-sans whitespace-pre-wrap tracking-wide font-medium inline">
+                        <span id="typewriter-text"></span><span id="cursor" class="inline-block w-2 h-4 sm:w-2.5 sm:h-5 bg-pink-400 animate-cursor ml-0.5 align-baseline shadow-pink-400 shadow-lg"></span>
+                    </p>
+                </div>
+
+                <!-- Sabrina Mini Rhyme Outro Generator -->
+                <div id="outro-easter-egg" class="hidden mt-3.5 p-3 bg-pink-950/90 rounded-2xl border border-pink-400/60 text-left shadow-lg">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[10px] sm:text-xs font-extrabold text-pink-300 uppercase tracking-wider">🌸 Made in Japan Outro</span>
+                        <button onclick="generateNonsenseOutro()" class="px-3 py-1 bg-pink-600 hover:bg-pink-500 active:scale-95 rounded-full text-[10px] sm:text-[11px] font-bold text-white transition shadow-md">New Rhyme 🎵</button>
+                    </div>
+                    <p id="nonsense-rhyme" class="text-xs sm:text-sm italic text-pink-100 font-handwriting">"You make my heart beat fast like espresso, Priyamvada you're the best and I gotta confess so!"</p>
+                </div>
+
+                <button id="to-proposal-btn" onclick="goToStage5()" class="hidden mt-4 w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-600 text-white font-extrabold text-sm sm:text-base shadow-2xl hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 border-2 border-pink-200/50">
+                    <span>One final sweet thing...</span> <i class="fas fa-sparkles text-pink-200"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- STAGE 5: THE PROPOSAL & INTERACTIVE QUESTION -->
+        <div id="stage-5" class="hidden flex-col items-center text-center transition-all duration-700 w-full">
+            <div class="glass-pink-vibrant p-6 sm:p-8 rounded-3xl w-full border-2 border-pink-400/70 shadow-2xl relative overflow-hidden">
+                
+                <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-3 relative flex items-center justify-center">
+                    <div class="absolute inset-0 bg-pink-500/40 rounded-full blur-xl animate-ping"></div>
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-pink-900/80 rounded-full border-2 border-pink-300 flex items-center justify-center text-3xl sm:text-4xl shadow-inner shadow-pink-500/60">
+                        🧸
+                    </div>
+                </div>
+
+                <span class="text-pink-300 text-[10px] sm:text-xs font-bold tracking-widest uppercase">To my favorite person ever</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-pink-100 mt-1 mb-3 font-cursive drop-shadow-md">
+                    Priyamvada...
+                </h2>
+
+                <p class="text-pink-100 text-xs sm:text-base leading-relaxed mb-6 px-2 font-semibold">
+                    "Will you accompany me through this journey of laughter, tears, love, and passion?"
+                </p>
+
+                <!-- Interactive Choice Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 relative min-h-[90px] w-full" id="button-group">
+                    <button id="yes-btn" onclick="acceptProposal()" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-600 text-white font-extrabold text-base sm:text-lg shadow-2xl shadow-pink-500/80 hover:scale-110 active:scale-95 transition-all duration-300 z-20 flex items-center justify-center gap-2 border-2 border-pink-200/50">
+                        <i class="fas fa-heart text-pink-200"></i> Yes, I'd love to! ❤️
+                    </button>
+
+                    <button id="no-btn" onmouseover="moveNoButton()" onclick="moveNoButton()" class="w-full sm:w-auto px-6 py-3 rounded-full bg-pink-950/90 border border-pink-600 text-pink-200 font-medium text-sm sm:text-base shadow transition-all duration-300 z-10 sm:relative">
+                        No 😢
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 6: FINAL CELEBRATION -->
+        <div id="stage-6" class="hidden flex-col items-center text-center transition-all duration-700 w-full">
+            <div class="glass-pink-vibrant p-6 sm:p-8 rounded-3xl w-full border-2 border-pink-400/80 shadow-2xl flex flex-col items-center">
+                
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-pink-500 to-fuchsia-600 p-1 mb-4 shadow-2xl shadow-pink-500/80 animate-bounce">
+                    <div class="w-full h-full bg-pink-950 rounded-full flex items-center justify-center text-4xl sm:text-5xl">
+                        🥰
+                    </div>
+                </div>
+
+                <h2 class="text-2xl sm:text-4xl font-bold font-cursive text-pink-100 mb-2 drop-shadow-md">
+                    You'll Always Be Special To Me!
+                </h2>
+                <p class="text-pink-100 text-lg sm:text-3xl mb-5 font-sacramento">
+                    I will always love you. From your forever. ❤️
+                </p>
+
+                <div class="p-3.5 sm:p-4 bg-pink-950/90 border border-pink-400/50 rounded-2xl w-full text-pink-200 text-xs sm:text-sm space-y-1.5 shadow-inner">
+                    <p class="font-bold text-pink-300">✨ Thank you for being in my life ✨</p>
+                    <p class="opacity-90">This page was made with lots of love & pink vibes, just for you.</p>
+                </div>
+
+                <button onclick="restartExperience()" class="mt-6 px-6 py-2.5 rounded-full bg-pink-900/90 hover:bg-pink-800 text-xs sm:text-sm font-semibold text-pink-100 border border-pink-400/50 transition-all duration-300 flex items-center gap-2 shadow-md">
+                    <i class="fas fa-rotate-left"></i> Replay Made in Japan Experience
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let audioCtx = null;
+        let sfxEnabled = true;
+        let isMusicPlaying = false;
+        let synthInterval = null;
+        let isSynthPlaying = false;
+        let hasInteracted = false;
+
+        // Initialize AudioContext on user action
+        function initAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Ultra-Romantic Slow Piano Synthesizer with Pedal Reverb Simulation
+        function startRomanticPianoSynth() {
+            if (isSynthPlaying) return;
+            initAudioContext();
+            isSynthPlaying = true;
+            
+            // Romantic Slow Chord Sequence: Cmaj9 -> Am9 -> Fmaj7 -> G11
+            const chordSequence = [
+                { bass: 130.81, notes: [261.63, 329.63, 392.00, 493.88, 587.33, 659.25] }, // Cmaj9
+                { bass: 110.00, notes: [220.00, 261.63, 329.63, 392.00, 493.88, 523.25] }, // Am9
+                { bass: 87.31,  notes: [174.61, 220.00, 261.63, 329.63, 440.00, 523.25] }, // Fmaj7
+                { bass: 98.00,  notes: [196.00, 246.94, 293.66, 349.23, 440.00, 587.33] }  // G11
+            ];
+            let chordIdx = 0;
+
+            function playSlowPianoArpeggio() {
+                if (!isSynthPlaying || !audioCtx) return;
+                const chord = chordSequence[chordIdx];
+                const now = audioCtx.currentTime;
+
+                // Warm Piano Sub-Bass (Left Hand Pedal Note)
+                const bassOsc = audioCtx.createOscillator();
+                const bassFilter = audioCtx.createBiquadFilter();
+                const bassGain = audioCtx.createGain();
+
+                bassOsc.type = 'sine';
+                bassOsc.frequency.setValueAtTime(chord.bass, now);
+
+                bassFilter.type = 'lowpass';
+                bassFilter.frequency.setValueAtTime(320, now);
+
+                bassGain.gain.setValueAtTime(0, now);
+                bassGain.gain.linearRampToValueAtTime(0.22, now + 0.3);
+                bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 4.2);
+
+                bassOsc.connect(bassFilter);
+                bassFilter.connect(bassGain);
+                bassGain.connect(audioCtx.destination);
+
+                bassOsc.start(now);
+                bassOsc.stop(now + 4.3);
+
+                // Soft Rolling Piano Arpeggio Notes (Right Hand Melodic Notes)
+                chord.notes.forEach((freq, idx) => {
+                    const osc1 = audioCtx.createOscillator();
+                    const osc2 = audioCtx.createOscillator();
+                    const noteFilter = audioCtx.createBiquadFilter();
+                    const gain = audioCtx.createGain();
+
+                    // Dual Oscillator for rich acoustic piano warmth
+                    osc1.type = 'triangle';
+                    osc2.type = 'sine';
+                    osc1.frequency.setValueAtTime(freq, now + idx * 0.28);
+                    osc2.frequency.setValueAtTime(freq * 1.001, now + idx * 0.28);
+
+                    noteFilter.type = 'lowpass';
+                    noteFilter.frequency.setValueAtTime(1200, now);
+                    noteFilter.frequency.exponentialRampToValueAtTime(350, now + idx * 0.28 + 3.0);
+
+                    // Soft velocity envelope
+                    const startTime = now + idx * 0.28;
+                    gain.gain.setValueAtTime(0, startTime);
+                    gain.gain.linearRampToValueAtTime(0.12 - idx * 0.012, startTime + 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 3.4);
+
+                    osc1.connect(noteFilter);
+                    osc2.connect(noteFilter);
+                    noteFilter.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc1.start(startTime);
+                    osc2.start(startTime);
+                    osc1.stop(startTime + 3.5);
+                    osc2.stop(startTime + 3.5);
+                });
+
+                chordIdx = (chordIdx + 1) % chordSequence.length;
+            }
+
+            playSlowPianoArpeggio();
+            synthInterval = setInterval(playSlowPianoArpeggio, 4200);
+        }
+
+        function stopRomanticSynth() {
+            isSynthPlaying = false;
+            if (synthInterval) {
+                clearInterval(synthInterval);
+                synthInterval = null;
+            }
+        }
+
+        // First Interaction Autoplay Trigger (Touch, Tap, Scroll, Click)
+        function triggerFirstInteractionAudio() {
+            if (hasInteracted) return;
+            hasInteracted = true;
+
+            initAudioContext();
+            
+            const bgAudio = document.getElementById('bg-audio');
+            bgAudio.volume = 0;
+            
+            toggleAudio(true);
+
+            // Gently fade in romantic piano audio
+            let vol = 0;
+            const fadeInterval = setInterval(() => {
+                vol += 0.05;
+                if (vol >= 0.85) {
+                    vol = 0.85;
+                    clearInterval(fadeInterval);
+                }
+                if (bgAudio && !bgAudio.paused) {
+                    bgAudio.volume = vol;
+                }
+            }, 100);
+        }
+
+        // Attach first interaction listeners to window
+        ['click', 'touchstart', 'pointerdown'].forEach(evtType => {
+            window.addEventListener(evtType, triggerFirstInteractionAudio, { once: true, passive: true });
+        });
+
+        // Handle Custom MP3 Upload from device
+        function handleLocalAudioUpload(event) {
+            initAudioContext();
+            const file = event.target.files[0];
+            if (file) {
+                const objectUrl = URL.createObjectURL(file);
+                const bgAudio = document.getElementById('bg-audio');
+                
+                stopRomanticSynth();
+                bgAudio.src = objectUrl;
+                bgAudio.volume = 0.85;
+                bgAudio.play().then(() => {
+                    isMusicPlaying = true;
+                    document.getElementById('music-icon').className = "fas fa-pause text-xs";
+                    document.getElementById('current-song-label').innerText = file.name.replace(/\.[^/.]+$/, "");
+                    showToast("Loaded custom piano song: " + file.name, "🎹");
+                }).catch(err => {
+                    console.log("Error playing uploaded file", err);
+                });
+            }
+        }
+
+        function startEntireExperience() {
+            triggerFirstInteractionAudio();
+            
+            const overlay = document.getElementById('start-overlay');
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 700);
+        }
+
+        function toggleSFX() {
+            sfxEnabled = !sfxEnabled;
+            const icon = document.getElementById('sfx-icon');
+            if (sfxEnabled) {
+                icon.className = "fas fa-volume-high text-xs";
+                showToast("Typewriter sound effects ON 🔊", "🔊");
+            } else {
+                icon.className = "fas fa-volume-xmark text-xs";
+                showToast("Typewriter sound effects MUTED 🔇", "🔇");
+            }
+        }
+
+        function showToast(message, icon = '✨') {
+            const toast = document.getElementById('toast-modal');
+            document.getElementById('toast-message').innerText = message;
+            document.getElementById('toast-icon').innerText = icon;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex', 'animate-bounce');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex', 'animate-bounce');
+            }, 3200);
+        }
+
+        function playTypewriterClick() {
+            if (!sfxEnabled) return;
+            try {
+                initAudioContext();
+                if (!audioCtx) return;
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = Math.random() > 0.4 ? 'triangle' : 'square';
+                osc.frequency.setValueAtTime(450 + Math.random() * 300, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.04);
+
+                gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.04);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.04);
+            } catch (e) {}
+        }
+
+        function toggleAudio(forcePlay = false) {
+            initAudioContext();
+            const bgAudio = document.getElementById('bg-audio');
+            const icon = document.getElementById('music-icon');
+            const songLabel = document.getElementById('current-song-label');
+            
+            if (isMusicPlaying && !forcePlay) {
+                isMusicPlaying = false;
+                bgAudio.pause();
+                stopRomanticSynth();
+                icon.className = "fas fa-play text-xs";
+            } else {
+                isMusicPlaying = true;
+                icon.className = "fas fa-pause text-xs";
+
+                bgAudio.play().then(() => {
+                    if (songLabel) songLabel.innerText = "Chopin Nocturne Op. 9";
+                }).catch((err) => {
+                    console.log("Audio file blocked/offline. Starting synthesized romantic grand piano...", err);
+                    startRomanticPianoSynth();
+                    if (songLabel) songLabel.innerText = "Slow Romantic Piano";
+                });
+            }
+        }
+
+        // Full Viewport Floating Canvas Engine
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset(true);
+            }
+            reset(initial = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = initial ? Math.random() * canvas.height : canvas.height + 20;
+                this.size = Math.random() * 16 + 10;
+                this.speedY = Math.random() * 1.2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.7;
+                this.opacity = Math.random() * 0.6 + 0.3;
+                
+                const types = ['♥', '✨', '🌸', '💖', '💕', '🇺🇳'];
+                this.char = types[Math.floor(Math.random() * types.length)];
+                this.hue = Math.floor(Math.random() * 35) + 325;
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                if (this.y < -25) this.reset(false);
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.fillStyle = `hsla(${this.hue}, 95%, 72%, ${this.opacity})`;
+                ctx.font = `${this.size}px serif`;
+                ctx.fillText(this.char, 0, 0);
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 55; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateBg() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateBg);
+        }
+        animateBg();
+
+        function openGiftBox() {
+            triggerFirstInteractionAudio();
+
+            const lid = document.getElementById('gift-lid');
+            lid.style.transform = "translateY(-45px) rotate(-18deg)";
+            
+            setTimeout(() => {
+                document.getElementById('stage-1').classList.add('hidden');
+                document.getElementById('stage-1').classList.remove('flex');
+
+                const s2 = document.getElementById('stage-2');
+                s2.classList.remove('hidden');
+                s2.classList.add('flex');
+
+                const tickerMessages = [
+                    '"Motion to declare Priyamvada officially 1000% irresistible..."',
+                    '"Delegate of Priyamvada raising placard with absolute grace..."',
+                    '"Unanimous resolution passed: Beauty level exceeds international limits! 🇺🇳"'
+                ];
+                let tickerIdx = 0;
+                const tickerEl = document.getElementById('mun-ticker');
+                
+                const tickerInterval = setInterval(() => {
+                    tickerIdx = (tickerIdx + 1) % tickerMessages.length;
+                    if(tickerEl) tickerEl.innerText = tickerMessages[tickerIdx];
+                }, 3500);
+
+                setTimeout(() => {
+                    clearInterval(tickerInterval);
+                    s2.classList.add('hidden');
+                    s2.classList.remove('flex');
+                    startCutenessMeter();
+                }, 11000);
+
+            }, 450);
+        }
+
+        function startCutenessMeter() {
+            const s3 = document.getElementById('stage-3');
+            s3.classList.remove('hidden');
+            s3.classList.add('flex');
+
+            let percent = 0;
+            const meterText = document.getElementById('meter-percent');
+            const meterBar = document.getElementById('meter-bar');
+            const statusText = document.getElementById('meter-status');
+            const warning = document.getElementById('meter-warning');
+            const compliments = document.getElementById('compliments-section');
+            const nextBtn = document.getElementById('to-letter-btn');
+
+            const statusMessages = [
+                { limit: 25, text: "Brewing Espresso ☕..." },
+                { limit: 50, text: "Checking Made in Japan vibes 🌸..." },
+                { limit: 75, text: "MUN General Assembly voting in progress 🇺🇳..." },
+                { limit: 100, text: "Evaluating irresistible smile ✨..." },
+                { limit: 120, text: "Security Council: Perfection Verified!" }
+            ];
+
+            const interval = setInterval(() => {
+                percent += 1;
+
+                for (let msg of statusMessages) {
+                    if (percent <= msg.limit) {
+                        statusText.innerText = msg.text;
+                        break;
+                    }
+                }
+
+                if (percent >= 120) {
+                    percent = 120;
+                    clearInterval(interval);
+                    statusText.innerText = "Cuteness Scan Complete!";
+                    warning.classList.remove('hidden');
+                    compliments.classList.remove('hidden');
+                    nextBtn.classList.remove('hidden');
+                    nextBtn.classList.add('flex');
+                    
+                    confetti({
+                        particleCount: 75,
+                        spread: 80,
+                        origin: { y: 0.6 },
+                        colors: ['#ec4899', '#f43f5e', '#fb7185', '#ffffff']
+                    });
+                }
+                meterText.innerText = percent + "%";
+                meterBar.style.width = Math.min(percent, 100) + "%";
+            }, 110);
+        }
+
+        function revealCard(el) {
+            el.classList.add('glass-pink-vibrant', 'border-pink-300');
+            const icon = el.querySelector('i');
+            icon.classList.remove('text-pink-400/40');
+            icon.classList.add('text-pink-200', 'scale-125');
+            playTypewriterClick();
+        }
+
+        const letterText = `Dear Priyamvada,
+
+I have met my fair share of people—people I’ve learned from, people who have broken my trust, people I’ve liked, people I’ve disliked, and people who have helped me become who I am today. 
+
+However, in all my life, I have never found someone I could just sit with for hours without getting bored, someone who understands every reference I make, and someone who laughs with me (and at me!) until I met you.
+
+I’ve made my share of blunders, often knowing the repercussions, but you have always felt like my safe haven—a place I can turn to without the fear of being misunderstood.
+
+So here I stand, asking you one simple question...`;
+
+        function goToStage4() {
+            document.getElementById('stage-3').classList.add('hidden');
+            document.getElementById('stage-3').classList.remove('flex');
+
+            const s4 = document.getElementById('stage-4');
+            s4.classList.remove('hidden');
+            s4.classList.add('flex');
+
+            let i = 0;
+            const target = document.getElementById('typewriter-text');
+            const container = document.getElementById('letter-container');
+            const cursor = document.getElementById('cursor');
+            target.innerText = "";
+            cursor.style.display = 'inline-block';
+            
+            function typeWriter() {
+                if (i < letterText.length) {
+                    target.innerText += letterText.charAt(i);
+                    playTypewriterClick();
+                    container.scrollTop = container.scrollHeight;
+                    i++;
+                    setTimeout(typeWriter, 38);
+                } else {
+                    cursor.style.display = 'none';
+                    document.getElementById('typing-indicator').classList.add('hidden');
+                    document.getElementById('outro-easter-egg').classList.remove('hidden');
+                    document.getElementById('to-proposal-btn').classList.remove('hidden');
+                    container.scrollTop = container.scrollHeight;
+                }
+            }
+            setTimeout(typeWriter, 500);
+        }
+
+        const outroRhymes = [
+            `"You make my heart beat fast like espresso, Priyamvada you're the best and I gotta confess so!"`,
+            `"Please please please don't leave me on read, you're the only person running through my head!"`,
+            `"You look so lovely and fine tonight, Priyamvada you make every single moment bright!"`,
+            `"That's that me Espresso in your cup, with you around I never wanna give up!"`
+        ];
+        function generateNonsenseOutro() {
+            const randomRhyme = outroRhymes[Math.floor(Math.random() * outroRhymes.length)];
+            document.getElementById('nonsense-rhyme').innerText = randomRhyme;
+            playTypewriterClick();
+        }
+
+        function triggerEasterEgg(type) {
+            playTypewriterClick();
+            if (type === 'espresso') {
+                confetti({ particleCount: 35, spread: 50, origin: { y: 0.2 }, colors: ['#78350f', '#f472b6'] });
+                showToast("☕ 'That's that me Espresso!' Priyamvada, you give pure energy ✨", "☕");
+            } else if (type === 'lipstick') {
+                confetti({ particleCount: 35, spread: 50, origin: { y: 0.2 }, colors: ['#e11d48', '#f43f5e'] });
+                showToast("💄 Sealed with love, Made in Japan!", "💄");
+            } else if (type === 'feather') {
+                confetti({ particleCount: 35, spread: 50, origin: { y: 0.2 }, colors: ['#fbcfe8', '#ffffff'] });
+                showToast("🪶 'Feather' mode unlocked: Light as air, cute as ever!", "🪶");
+            } else if (type === 'nonsense') {
+                generateNonsenseOutro();
+                showToast("💋 Fresh Outro generated!", "💋");
+            }
+        }
+
+        function goToStage5() {
+            document.getElementById('stage-4').classList.add('hidden');
+            document.getElementById('stage-4').classList.remove('flex');
+
+            const s5 = document.getElementById('stage-5');
+            s5.classList.remove('hidden');
+            s5.classList.add('flex');
+        }
+
+        function moveNoButton() {
+            const noBtn = document.getElementById('no-btn');
+            const maxX = Math.min(100, window.innerWidth / 3);
+            const maxY = 50;
+
+            const randomX = (Math.random() - 0.5) * maxX * 2;
+            const randomY = (Math.random() - 0.5) * maxY * 2;
+
+            noBtn.style.position = 'relative';
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            playTypewriterClick();
+        }
+
+        function acceptProposal() {
+            const duration = 3.5 * 1000;
+            const animationEnd = Date.now() + duration;
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+                const particleCount = 60 * (timeLeft / duration);
+                confetti({ particleCount, spread: 100, origin: { x: Math.random(), y: Math.random() - 0.2 }, colors: ['#ec4899', '#f43f5e', '#fb7185', '#ffffff'] });
+            }, 200);
+
+            setTimeout(() => {
+                document.getElementById('stage-5').classList.add('hidden');
+                document.getElementById('stage-5').classList.remove('flex');
+
+                const s6 = document.getElementById('stage-6');
+                s6.classList.remove('hidden');
+                s6.classList.add('flex');
+            }, 900);
+        }
+
+        function restartExperience() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
